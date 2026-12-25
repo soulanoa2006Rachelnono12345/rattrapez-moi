@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rattrapez moi bande de nazes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Le jeu de plateau à quatre sur un seul écran : deux dés, 200 questions, des cases sournoises et une finale sans droit à l'erreur.">
+<meta name="theme-color" content="#ffc806">
+<link rel="icon" href="icones/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rattrapez moi bande de nazes">
+<meta property="og:description" content="Le jeu de plateau à quatre sur un seul écran : deux dés, 200 questions, des cases sournoises et une finale sans droit à l'erreur.">
+<meta property="og:url" content="https://soulanoa2006rachelnono12345.github.io/rattrapez-moi/">
+<meta property="og:image" content="https://soulanoa2006rachelnono12345.github.io/rattrapez-moi/icones/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-ecran="accueil">
+<div id="fond" aria-hidden="true"></div>
+<div id="plateau" aria-hidden="true"></div>
+
+<main id="accueil" class="ecran">
+  <div class="slot"></div>
+  <div class="une">
+    <h1><span class="lecteur">Rattrapez moi bande de nazes</span>
+      <svg id="logo" viewBox="0 0 640 432" aria-hidden="true">
+        <g class="relief"><text x="4" y="124" textLength="632" lengthAdjust="spacingAndGlyphs">RATTRAPEZ</text><text x="4" y="318" textLength="632" lengthAdjust="spacingAndGlyphs" class="moi">MOI</text><text x="4" y="418" textLength="632" lengthAdjust="spacingAndGlyphs" class="bande">BANDE DE NAZES</text></g>
+        <g><text x="4" y="112" textLength="632" lengthAdjust="spacingAndGlyphs">RATTRAPEZ</text><text x="4" y="306" textLength="632" lengthAdjust="spacingAndGlyphs" class="moi">MOI</text><text x="4" y="406" textLength="632" lengthAdjust="spacingAndGlyphs" class="bande">BANDE DE NAZES</text></g>
+      </svg>
+    </h1>
+    <p class="chapo">Quatre joueurs, deux dés, des questions vaches et des cases sournoises. Un seul appareil, qu'on se passe à chaque tour.</p>
+    <nav id="menu-accueil">
+      <button class="gros" data-va="reprendre" id="b-reprendre" hidden>Reprendre la partie</button>
+      <button class="gros" data-va="preparation" id="b-nouvelle">Nouvelle partie</button>
+      <button class="fin" data-va="regles">Règles du jeu</button>
+      <button class="fin" data-va="parametres">Paramètres</button>
+    </nav>
+  </div>
+</main>
+
+<section id="preparation" class="ecran" aria-label="Préparation de la partie">
+  <div class="feuille">
+    <header><button class="rond" data-va="accueil" aria-label="Retour à l'accueil" id="b-retour"></button><h2>Qui joue ?</h2></header>
+    <ol id="joueurs"></ol>
+    <div class="ligne"><p id="ordre-aide">Le premier de la liste commence.</p><button class="fin" id="b-ordre">Mélanger l'ordre</button></div>
+    <fieldset class="choix" id="longueur"><legend>Longueur de la partie</legend></fieldset>
+    <p class="alerte" id="ecrase" hidden>Une partie est en cours : elle sera remplacée.</p>
+    <button class="gros" id="b-lancer">Commencer la partie</button>
+  </div>
+</section>
+
+<section id="jeu" class="ecran" aria-label="Partie en cours">
+  <div class="slot"></div>
+  <aside id="cote">
+    <div class="outils"><button class="rond" id="b-menu" aria-label="Menu"></button><button class="rond" id="b-son" aria-label="Couper ou remettre le son"></button><button class="rond" id="b-vue" aria-label="Voir tout le plateau"></button><button class="rond" id="b-journal" aria-label="Historique"></button></div>
+    <ol id="classement" aria-label="Classement"></ol>
+    <div id="journal"><h2>Historique</h2><ol></ol></div>
+  </aside>
+  <footer id="barre">
+    <div class="qui" id="qui"></div>
+    <div class="des" id="des" aria-live="polite"></div>
+    <button class="gros" id="b-des">Lancer les dés</button>
+  </footer>
+</section>
+
+<section id="finale" class="ecran" aria-label="Finale">
+  <div class="slot"></div>
+  <div id="manches"></div>
+  <div id="scene-finale"></div>
+</section>
+
+<div id="annonce" aria-live="assertive"></div>
+<div id="panneau" role="dialog" aria-modal="true" aria-label="Action à jouer" hidden></div>
+<div id="modale" role="dialog" aria-modal="true" aria-label="Fenêtre" hidden></div>
+<p id="attente">Le plateau se met en place…</p>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/dessins.js"></script>
+<script src="js/sons.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/jeu.js"></script>
+</body>
+</html>
